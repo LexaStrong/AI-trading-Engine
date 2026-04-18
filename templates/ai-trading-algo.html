@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Trading Engine & Vision Scanner</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<!-- Link to backend static CSS route -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ai-trading-algo.css') }}">
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <h1>NOVA</h1>
+      <span>AI VISION ENGINE</span>
+    </div>
+    <button class="settings-btn" onclick="openModal()">⚙ API Configuration</button>
+  </header>
+
+  <!-- Changed grid-template-columns inline for 3 panels instead of 2 if desktop -->
+  <div class="container" style="grid-template-columns: 1fr 1fr 300px;">
+    <!-- PANEL 1: VISION SCANNER -->
+    <div class="panel">
+      <div class="panel-header">AI Vision Scanner</div>
+      <p style="font-size: 12px; color: var(--muted); margin-bottom: 20px; line-height: 1.6;">
+        Upload a screenshot of a chart (TradingView, MT4/MT5, Binance). The AI will process the topography, identify patterns, S/R zones, and give a highly confident trading verdict based on price action memory.
+      </p>
+
+      <div class="upload-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+        <strong>Drop Chart Screenshot Here</strong>
+        <span>or click to browse your files</span>
+        <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="handleFile(this.files)">
+        <img id="imagePreview" src="" alt="Preview">
+      </div>
+
+      <button id="visionBtn" class="btn-primary" onclick="runVisionAI()">Initiate Deep Scan</button>
+
+      <div class="scanner-line" id="visionScanner"></div>
+      
+      <div id="visionOutput" class="output-box" style="display: none;"></div>
+    </div>
+
+    <!-- PANEL 2: MATH ENGINE -->
+    <div class="panel">
+      <div class="panel-header">Raw Data Regression</div>
+      <p style="font-size: 12px; color: var(--muted); margin-bottom: 20px; line-height: 1.6;">
+        Paste a sequence of raw price numbers (comma or space separated) to run a mathematical linear regression. Evaluates directional slope and statistical variance (R²) to determine trend strength.
+      </p>
+
+      <textarea id="dataInput" placeholder="Example: 50.2, 51.5, 51.1, 52.8, 53.0, 54.2..."></textarea>
+      
+      <button class="btn-primary" style="background:var(--wait); color:#000;" onclick="runMathEngine()">Calculate Trajectory</button>
+
+      <div id="mathOutput" class="output-box" style="display: none;"></div>
+    </div>
+
+    <!-- PANEL 3: HISTORY DATABASE -->
+    <div class="panel" style="padding: 20px;">
+      <div class="panel-header" style="font-size: 14px;">Log History</div>
+      <p style="font-size: 11px; color: var(--muted); margin-bottom: 15px;">Persisted sessions in internal DB.</p>
+      
+      <div id="historyList" style="flex:1; overflow-y:auto;">
+        <!-- JS populates this -->
+      </div>
+    </div>
+
+  </div>
+
+  <!-- API Modal -->
+  <div class="modal-overlay" id="apiModal">
+    <div class="modal">
+      <h2>API Configuration</h2>
+      <p>To use the AI Vision Scanner, you must provide your own Google Gemini API Key. Keys are kept entirely local to your browser and are never sent to our servers.</p>
+      <input type="password" id="apiKeyInput" placeholder="AIzaSy... (Paste Gemini API Key here)">
+      <div class="modal-actions">
+        <button class="btn-outline" onclick="closeModal()">Cancel</button>
+        <button class="btn-primary" style="padding: 10px 20px; font-size: 12px;" onclick="saveApiKey()">Save Key</button>
+      </div>
+    </div>
+  </div>
+
+<!-- Link to backend static JS route -->
+<script src="{{ url_for('static', filename='js/ai-trading-algo.js') }}"></script>
+</body>
+</html>

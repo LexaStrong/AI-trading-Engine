@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trading Prediction Toolkit</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<!-- Link to CSS -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/toolkit.css') }}">
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="logo-tag">◈ Prediction Toolkit v1.0</div>
+    <h1>Trading Analysis Toolkit</h1>
+    <p class="subtitle">TradingView · Binance · Exness · MetaTrader · Beginner Guide</p>
+  </header>
+
+  <!-- PLATFORM TABS -->
+  <div class="platform-tabs">
+    <button class="tab-btn active" onclick="showSection('trends')">📈 Trend ID</button>
+    <button class="tab-btn" onclick="showSection('sr')">🧱 Support & Resistance</button>
+    <button class="tab-btn" onclick="showSection('signals')">⚡ Entry & Exit</button>
+    <button class="tab-btn" onclick="showSection('risk')">🛡 Risk Mgmt</button>
+    <button class="tab-btn" onclick="showSection('platforms')">🖥 Platform Guides</button>
+    <button class="tab-btn" onclick="showSection('scanner')">🔍 Live Analyzer</button>
+    <a href="ai-trading-algo.html" target="_blank" style="text-decoration:none;"><button class="tab-btn" style="background:var(--accent2); color:#fff; border-color:var(--accent2);">🚀 Launch AI Vision App</button></a>
+  </div>
+
+  <!-- ======== TRENDS ======== -->
+  <div id="trends" class="section active">
+    <div class="section-title">Identifying Trends</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-label">What is a trend?</div>
+        <h3>The 3 Market States</h3>
+        <div class="mini-chart"><canvas id="trendChart" height="90"></canvas></div>
+        <div class="signal-row">
+          <span class="badge buy">Uptrend</span>
+          <span class="badge sell">Downtrend</span>
+          <span class="badge wait">Sideways</span>
+        </div>
+        <p style="margin-top:10px">Markets only do 3 things: go up, go down, or move sideways. Your job is to identify which one you're in.</p>
+      </div>
+      <div class="card orange">
+        <div class="card-label">Rule of thumb</div>
+        <h3>Higher Highs & Higher Lows</h3>
+        <ul class="checklist">
+          <li class="good"><strong>Uptrend:</strong> Each peak is higher than the last. Each dip is higher than the last.</li>
+          <li class="bad"><strong>Downtrend:</strong> Each peak is lower than the last. Each dip is lower than the last.</li>
+          <li class="warn"><strong>Sideways:</strong> Peaks and dips stay in roughly the same zone.</li>
+          <li>Always zoom out to the Daily or Weekly chart first before deciding trend direction.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="card green">
+        <div class="card-label">Indicator</div>
+        <h3>Moving Averages</h3>
+        <p>The 20 EMA and 50 EMA are your best friends as a beginner.</p>
+        <ul class="checklist">
+          <li>Price <strong>above</strong> both MAs → Uptrend</li>
+          <li>Price <strong>below</strong> both MAs → Downtrend</li>
+          <li>MAs tangled together → Sideways / choppy</li>
+          <li>Use on TradingView: Insert → Indicators → EMA</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-label">Indicator</div>
+        <h3>MACD</h3>
+        <p>Shows trend momentum and potential reversals.</p>
+        <ul class="checklist">
+          <li>MACD line <strong>above</strong> signal line → Bullish momentum</li>
+          <li>MACD line <strong>below</strong> signal line → Bearish momentum</li>
+          <li>Histogram growing → Trend strengthening</li>
+          <li>Available on all 4 platforms by default</li>
+        </ul>
+      </div>
+      <div class="card gold">
+        <div class="card-label">Timeframe guide</div>
+        <h3>Which Timeframe?</h3>
+        <ul class="checklist">
+          <li><strong>Weekly/Daily</strong> → Big picture trend direction</li>
+          <li><strong>4H/1H</strong> → Where to plan your trade</li>
+          <li><strong>15M/5M</strong> → Where to enter precisely</li>
+          <li class="warn">Never trade against the Daily trend as a beginner</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:8px">Indicator Reference</div>
+    <div class="card">
+      <table>
+        <tr><th>Indicator</th><th>What it tells you</th><th>Difficulty</th><th>Available on</th></tr>
+        <tr><td>EMA 20/50</td><td>Trend direction, dynamic support/resistance</td><td><span class="tag easy">Easy</span></td><td>All platforms</td></tr>
+        <tr><td>MACD</td><td>Momentum, trend strength, reversals</td><td><span class="tag easy">Easy</span></td><td>All platforms</td></tr>
+        <tr><td>RSI</td><td>Overbought/oversold conditions</td><td><span class="tag easy">Easy</span></td><td>All platforms</td></tr>
+        <tr><td>Bollinger Bands</td><td>Volatility, price extremes</td><td><span class="tag med">Medium</span></td><td>All platforms</td></tr>
+        <tr><td>ADX</td><td>Trend strength (not direction)</td><td><span class="tag med">Medium</span></td><td>MT4/MT5, TradingView</td></tr>
+        <tr><td>Ichimoku Cloud</td><td>All-in-one trend, S/R, momentum</td><td><span class="tag med">Medium</span></td><td>TradingView, MT5</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ======== S/R ======== -->
+  <div id="sr" class="section">
+    <div class="section-title">Support & Resistance</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-label">Core concept</div>
+        <h3>What Are S&R Levels?</h3>
+        <p>Support is a price floor where buyers consistently step in. Resistance is a price ceiling where sellers push back.</p>
+        <ul class="checklist" style="margin-top:10px">
+          <li>Draw horizontal lines at price areas that have been <strong>tested multiple times</strong></li>
+          <li>The more times a level holds, the stronger it is</li>
+          <li>When support breaks, it becomes resistance — and vice versa</li>
+          <li class="warn">Use <strong>zones</strong>, not exact lines. Price is rarely precise.</li>
+        </ul>
+      </div>
+      <div class="card orange">
+        <div class="card-label">How to draw them</div>
+        <h3>Step-by-Step</h3>
+        <ol class="step-list">
+          <li><strong>Zoom out</strong> to Daily chart first</li>
+          <li>Find obvious <strong>swing highs</strong> (peaks) and <strong>swing lows</strong> (valleys)</li>
+          <li>Draw horizontal lines at those price levels</li>
+          <li>Check if price has reacted to those levels <strong>3+ times</strong></li>
+          <li>Mark them as <strong>major</strong> (strong) or <strong>minor</strong> (weaker) levels</li>
+        </ol>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="card green">
+        <div class="card-label">Type</div>
+        <h3>Psychological Levels</h3>
+        <p>Round numbers act as strong S/R because traders think in round numbers.</p>
+        <div class="formula">
+          Examples:<br>
+          <span>BTC: $100,000 / $50,000</span><br>
+          <span>EUR/USD: 1.1000 / 1.0500</span><br>
+          <span>Gold: $2,000 / $2,500</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">Type</div>
+        <h3>Moving Average S/R</h3>
+        <p>The 50 EMA and 200 EMA often act as dynamic support/resistance in trending markets.</p>
+        <ul class="checklist">
+          <li>In uptrend: 50 EMA = support on pullbacks</li>
+          <li>In downtrend: 50 EMA = resistance on bounces</li>
+          <li class="warn">Most reliable on Daily/4H charts</li>
+        </ul>
+      </div>
+      <div class="card gold">
+        <div class="card-label">Type</div>
+        <h3>Previous Highs/Lows</h3>
+        <ul class="checklist">
+          <li><strong>Previous Day High/Low</strong> — key intraday levels</li>
+          <li><strong>Previous Week High/Low</strong> — strong weekly levels</li>
+          <li><strong>All-Time Highs</strong> — extreme resistance until broken</li>
+          <li class="good">Always mark these before the trading day starts</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:8px">Example Level Map</div>
+    <div class="card">
+      <div class="card-label">Hypothetical price — for illustration only</div>
+      <div id="srLevels">
+        <div class="level-row"><span class="level-label">Strong Resistance</span><span class="level-val" style="color:var(--down)">▲ $2,580</span><span style="font-size:10px;color:var(--muted)">3x tested, never broken</span></div>
+        <div class="level-row"><span class="level-label">Minor Resistance</span><span class="level-val" style="color:var(--down)">▲ $2,540</span><span style="font-size:10px;color:var(--muted)">2x tested</span></div>
+        <div class="level-row"><span class="level-label">→ Current Price</span><span class="level-val" style="color:var(--accent)">$2,510</span><span style="font-size:10px;color:var(--accent)">● Live</span></div>
+        <div class="level-row"><span class="level-label">Minor Support</span><span class="level-val" style="color:var(--up)">▼ $2,490</span><span style="font-size:10px;color:var(--muted)">2x tested</span></div>
+        <div class="level-row"><span class="level-label">Strong Support</span><span class="level-val" style="color:var(--up)">▼ $2,450</span><span style="font-size:10px;color:var(--muted)">5x tested, major zone</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== SIGNALS ======== -->
+  <div id="signals" class="section">
+    <div class="section-title">Entry & Exit Signals</div>
+    <div class="grid-2">
+      <div class="card green">
+        <div class="card-label">Entry Checklist</div>
+        <h3>Before You Enter a Trade</h3>
+        <ul class="checklist">
+          <li class="good">✓ Trend direction is clear on Daily chart</li>
+          <li class="good">✓ Price is near a key support (for buys) or resistance (for sells)</li>
+          <li class="good">✓ RSI not extreme in wrong direction (not overbought at resistance)</li>
+          <li class="good">✓ MACD confirms direction</li>
+          <li class="good">✓ Risk/Reward is at least 1:2</li>
+          <li class="warn">⚠ If 2 or more checks fail — skip the trade</li>
+        </ul>
+      </div>
+      <div class="card red">
+        <div class="card-label">Exit Checklist</div>
+        <h3>When to Close a Trade</h3>
+        <ul class="checklist">
+          <li class="bad">Stop-loss hit → Close immediately, no hesitation</li>
+          <li class="good">Take profit reached → Close at least 50% of position</li>
+          <li class="warn">Price reaches next major S/R level → Consider exiting</li>
+          <li class="warn">Trend reversal signals appear → Tighten stop or exit</li>
+          <li class="bad">You're up but have no reason to stay → Take profit</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:8px">Signal Patterns</div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-label">Pattern</div>
+        <h3>EMA Crossover</h3>
+        <div class="signal-row"><span class="badge buy">Buy Signal</span></div>
+        <ul class="checklist" style="margin-top:8px">
+          <li>20 EMA crosses <strong>above</strong> 50 EMA → Buy</li>
+          <li>20 EMA crosses <strong>below</strong> 50 EMA → Sell</li>
+          <li class="warn">Works best in trending markets, not sideways</li>
+        </ul>
+      </div>
+      <div class="card orange">
+        <div class="card-label">Pattern</div>
+        <h3>RSI Divergence</h3>
+        <div class="signal-row"><span class="badge neutral">Reversal Alert</span></div>
+        <ul class="checklist" style="margin-top:8px">
+          <li>Price makes new high but RSI makes lower high → Bearish divergence (potential sell)</li>
+          <li>Price makes new low but RSI makes higher low → Bullish divergence (potential buy)</li>
+        </ul>
+      </div>
+      <div class="card gold">
+        <div class="card-label">Pattern</div>
+        <h3>Breakout Entry</h3>
+        <div class="signal-row"><span class="badge buy">Momentum Entry</span></div>
+        <ul class="checklist" style="margin-top:8px">
+          <li>Wait for a candle to <strong>close above</strong> resistance</li>
+          <li>Enter on the next candle open</li>
+          <li>Set stop below the breakout candle</li>
+          <li class="warn">Beware of false breakouts — wait for close</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:8px">RSI Quick Reference</div>
+    <div class="card">
+      <div class="prog-bar-wrap">
+        <div class="prog-label"><span>Oversold (Potential Buy)</span><span style="color:var(--up)">0–30</span></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:30%;background:var(--up)"></div></div>
+      </div>
+      <div class="prog-bar-wrap">
+        <div class="prog-label"><span>Neutral Zone</span><span style="color:var(--accent4)">30–70</span></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:70%;background:var(--accent4)"></div></div>
+      </div>
+      <div class="prog-bar-wrap">
+        <div class="prog-label"><span>Overbought (Potential Sell)</span><span style="color:var(--down)">70–100</span></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:100%;background:var(--down)"></div></div>
+      </div>
+      <p style="margin-top:12px;font-size:11px;color:var(--muted)">RSI alone is not a buy/sell signal — it must be confirmed with trend direction and S/R levels.</p>
+    </div>
+  </div>
+
+  <!-- ======== RISK ======== -->
+  <div id="risk" class="section">
+    <div class="section-title">Risk Management</div>
+    <div class="grid-2">
+      <div class="card red">
+        <div class="card-label">Golden Rule</div>
+        <h3>Never Risk More Than 1-2%</h3>
+        <p>Professional traders risk 1–2% of their account per trade. This keeps you alive through losing streaks.</p>
+        <div class="formula">
+          Risk per trade =<br>
+          <span>Account Balance × 1%</span><br><br>
+          Example: $1,000 account<br>
+          <span>Max risk = $10 per trade</span>
+        </div>
+      </div>
+      <div class="card gold">
+        <div class="card-label">Core Concept</div>
+        <h3>Risk/Reward Ratio</h3>
+        <p>Always aim for at least 1:2 — risking $1 to make $2. This means you can be wrong 50% of the time and still profit.</p>
+        <div class="formula">
+          RR Ratio = Potential Profit ÷ Risk<br><br>
+          <span>Stop: 20 pips away</span><br>
+          <span>Target: 40 pips away</span><br>
+          <span>RR = 40 ÷ 20 = 2.0 ✓</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:8px">Position Size Calculator</div>
+    <div class="card">
+      <div class="card-label">Calculate your position size before every trade</div>
+      <div class="calc-grid">
+        <div class="input-group">
+          <label>Account Balance ($)</label>
+          <input type="number" id="balance" value="1000" oninput="calcRisk()">
+        </div>
+        <div class="input-group">
+          <label>Risk % Per Trade</label>
+          <input type="number" id="riskPct" value="1" min="0.1" max="5" step="0.1" oninput="calcRisk()">
+        </div>
+        <div class="input-group">
+          <label>Entry Price</label>
+          <input type="number" id="entry" value="2500" oninput="calcRisk()">
+        </div>
+        <div class="input-group">
+          <label>Stop Loss Price</label>
+          <input type="number" id="stop" value="2470" oninput="calcRisk()">
+        </div>
+        <div class="input-group">
+          <label>Take Profit Price</label>
+          <input type="number" id="tp" value="2560" oninput="calcRisk()">
+        </div>
+        <div class="input-group">
+          <label>Asset Type</label>
+          <select id="assetType" onchange="calcRisk()">
+            <option value="crypto">Crypto</option>
+            <option value="forex">Forex</option>
+            <option value="stock">Stock / CFD</option>
+          </select>
+        </div>
+        <div class="calc-result">
+          <div class="result-row"><span>Max Risk Amount</span><span id="riskAmt" class="result-bad">—</span></div>
+          <div class="result-row"><span>Stop Distance</span><span id="stopDist" class="result-warn">—</span></div>
+          <div class="result-row"><span>Target Distance</span><span id="tpDist" class="result-warn">—</span></div>
+          <div class="result-row"><span>Risk/Reward Ratio</span><span id="rrRatio" class="result-good">—</span></div>
+          <div class="result-row"><span>Suggested Position Size</span><span id="posSize" class="result-good">—</span></div>
+          <div class="result-row"><span>Trade Verdict</span><span id="verdict">—</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:16px">
+      <div class="card">
+        <div class="card-label">Rule</div>
+        <h3>Always Use Stop Losses</h3>
+        <p>Set your stop loss <em>before</em> you enter. Place it below the nearest support (for buys) or above resistance (for sells).</p>
+      </div>
+      <div class="card orange">
+        <div class="card-label">Rule</div>
+        <h3>Trailing Stops</h3>
+        <p>Once a trade is profitable, move your stop to break-even. Then trail it as price moves in your favor to lock in gains.</p>
+      </div>
+      <div class="card green">
+        <div class="card-label">Rule</div>
+        <h3>Max Daily Loss</h3>
+        <p>Set a daily loss limit of 3–5% of your account. If you hit it, stop trading for the day. Emotions destroy accounts.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== PLATFORMS ======== -->
+  <div id="platforms" class="section">
+    <div class="section-title">Platform-Specific Guides</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-label">Platform Guide</div>
+        <h3>📊 TradingView</h3>
+        <ol class="step-list">
+          <li><strong>Set up chart:</strong> Search symbol → Choose Daily timeframe first</li>
+          <li><strong>Add EMA:</strong> Indicators → Built-ins → Moving Average Exponential → Set to 20 and 50</li>
+          <li><strong>Add RSI:</strong> Indicators → Built-ins → Relative Strength Index</li>
+          <li><strong>Draw S/R:</strong> Use the Horizontal Line tool (shortcut: H)</li>
+          <li><strong>Set alerts:</strong> Right-click price level → Add Alert → notifies you when price hits level</li>
+          <li><strong>Multi-timeframe:</strong> Use the Layout button to view 4 timeframes at once</li>
+        </ol>
+      </div>
+      <div class="card orange">
+        <div class="card-label">Platform Guide</div>
+        <h3>🟡 Binance</h3>
+        <ol class="step-list">
+          <li><strong>Access charts:</strong> Trade → Advanced → TradingView-powered chart</li>
+          <li><strong>Add indicators:</strong> Click "Indicators" at top of chart panel</li>
+          <li><strong>Set stop loss:</strong> When placing order → Enable Stop-Limit or OCO order</li>
+          <li><strong>Use OCO orders:</strong> One Cancels Other — set TP and SL simultaneously</li>
+          <li><strong>Futures caution:</strong> Avoid leverage as a beginner — start with Spot trading only</li>
+          <li><strong>Price alerts:</strong> Click bell icon on chart or use the Alerts tab</li>
+        </ol>
+      </div>
+      <div class="card green">
+        <div class="card-label">Platform Guide</div>
+        <h3>💹 Exness</h3>
+        <ol class="step-list">
+          <li><strong>Open demo first:</strong> Always practice on demo before live funds</li>
+          <li><strong>Access charts:</strong> Via MT4/MT5 terminal or web trader</li>
+          <li><strong>Set stop loss:</strong> Right-click order → Modify → Set SL/TP levels</li>
+          <li><strong>Choose low leverage:</strong> Start at 1:10 or lower — higher leverage = higher risk</li>
+          <li><strong>Use pending orders:</strong> Buy/Sell Limit orders to enter at your planned price, not market</li>
+          <li><strong>Check spreads:</strong> Trade during London/NY sessions for tightest spreads</li>
+        </ol>
+      </div>
+      <div class="card gold">
+        <div class="card-label">Platform Guide</div>
+        <h3>🖥 MetaTrader (MT4/MT5)</h3>
+        <ol class="step-list">
+          <li><strong>Add indicators:</strong> Insert → Indicators → Trend → Moving Average</li>
+          <li><strong>Set up MACD:</strong> Insert → Indicators → Oscillators → MACD</li>
+          <li><strong>Draw trendlines:</strong> Insert → Objects → Lines → Trend Line</li>
+          <li><strong>Place orders with SL/TP:</strong> Always fill Stop Loss and Take Profit fields before clicking OK</li>
+          <li><strong>Use templates:</strong> Save your indicator setup as a template to apply to any chart instantly</li>
+          <li><strong>EA/Scripts:</strong> MT5 supports automated strategies — only use after you understand manual trading</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== SCANNER ======== -->
+  <div id="scanner" class="section">
+    <div class="section-title"><span class="pulse"></span>Trade Setup Analyzer</div>
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-label">Enter your trade details for instant analysis</div>
+      <div class="scanner-input">
+        <input type="text" id="symbol" placeholder="Symbol (e.g. BTCUSD, EURUSD)" value="BTCUSD">
+        <select id="timeframe">
+          <option>1H</option><option>4H</option><option selected>Daily</option><option>Weekly</option>
+        </select>
+        <select id="direction">
+          <option value="buy">Buy / Long</option>
+          <option value="sell">Sell / Short</option>
+        </select>
+        <button class="btn" onclick="analyzeSetup()">Analyze Setup</button>
+      </div>
+      <div class="calc-grid" style="margin-top:0">
+        <div class="input-group">
+          <label>Entry Price</label>
+          <input type="number" id="scanEntry" value="67500">
+        </div>
+        <div class="input-group">
+          <label>Stop Loss</label>
+          <input type="number" id="scanStop" value="65000">
+        </div>
+        <div class="input-group">
+          <label>Take Profit</label>
+          <input type="number" id="scanTP" value="72500">
+        </div>
+        <div class="input-group">
+          <label>EMA20 vs EMA50</label>
+          <select id="ema">
+            <option value="above">EMA20 above EMA50 (Bullish)</option>
+            <option value="below">EMA20 below EMA50 (Bearish)</option>
+            <option value="cross">Crossing now</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>RSI Value</label>
+          <input type="number" id="rsiVal" value="55" min="0" max="100">
+        </div>
+        <div class="input-group">
+          <label>Near Key S/R Level?</label>
+          <select id="srLevel">
+            <option value="yes">Yes — entering at S/R</option>
+            <option value="no">No — entering mid-range</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div id="analysisOutput" class="analysis-box" style="display:none"></div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-label">Beginner Reminder</div>
+      <h3>The Trading Checklist — Run This Before Every Trade</h3>
+      <div class="grid-2" style="margin-top:12px">
+        <ul class="checklist">
+          <li class="good">Trend is clear on Daily chart</li>
+          <li class="good">Entry is at a key S/R level</li>
+          <li class="good">Stop loss is set before entering</li>
+        </ul>
+        <ul class="checklist">
+          <li class="good">Risk/Reward is 1:2 or better</li>
+          <li class="good">Risking ≤1% of account</li>
+          <li class="warn">Not entering out of FOMO or revenge</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    <strong>⚠ Educational Purposes Only.</strong> This toolkit is for learning. It does not constitute financial advice. All trading involves significant risk of loss. Never trade with money you cannot afford to lose. Past patterns do not guarantee future results. Always practice on a demo account first.
+  </div>
+
+</div>
+
+<!-- Link to JS -->
+<script src="{{ url_for('static', filename='js/toolkit.js') }}"></script>
+</body>
+</html>
